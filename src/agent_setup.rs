@@ -901,6 +901,9 @@ pub(crate) fn apply_injection_classifier_with_cfg<C: Channel>(
     if !classifiers.enabled {
         return agent;
     }
+    let agent = agent.with_classifier_metrics(std::sync::Arc::new(
+        zeph_llm::ClassifierMetrics::default(),
+    ));
     let mut classifier =
         zeph_llm::classifier::candle::CandleClassifier::new(classifiers.injection_model.as_str());
     if let Some(hash) = &classifiers.injection_model_sha256 {
